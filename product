@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme — Modern Starter</title>
+  <meta name="description" content="A clean, responsive one-page website template." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Acme — Modern Starter" />
+  <meta property="og:description" content="A clean, responsive one-page website template." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="/og-image.png" />
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="/favicon.ico" />
+  
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --brand: #0ea5e9;
+      --brand-contrast: #06121a;
+      --ring: color-mix(in hsl, var(--brand), white 20%);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --brand-contrast: #e6f6ff; }
+      header.navbar { box-shadow: 0 1px 0 rgba(2, 6, 23, .06); }
+    }
+
+    /* CSS reset-ish */
+    *, *::before, *::after { box-sizing: border-box; }
+    html:focus-within { scroll-behavior: smooth; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1rem; border-radius: .75rem; border: 1px solid transparent; font-weight: 600; }
+    .btn.primary { background: var(--brand); color: #001018; border-color: color-mix(in hsl, var(--brand), black 10%); box-shadow: 0 8px 20px -8px color-mix(in hsl, var(--brand), black 40%); }
+    .btn.ghost { background: transparent; border-color: color-mix(in hsl, var(--text), transparent 60%); color: var(--text); }
+    .btn:hover { transform: translateY(-1px); }
+    .tag { display: inline-block; padding: .25rem .6rem; border-radius: 999px; background: color-mix(in hsl, var(--brand), transparent 85%); color: var(--brand); font-weight: 600; font-size: .8rem; letter-spacing: .02em; }
+
+    /* Navbar */
+    header.navbar { position: sticky; top: 0; z-index: 50; background: color-mix(in hsl, var(--surface), transparent 0%); backdrop-filter: saturate(160%) blur(6px); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: .02em; }
+    .brand .dot { width: .85rem; aspect-ratio: 1; border-radius: 999px; background: var(--brand); box-shadow: 0 0 0 .25rem color-mix(in hsl, var(--brand), transparent 80%); }
+    nav.primary { display: none; gap: 1.25rem; }
+    nav.primary a { opacity: .85; }
+    nav.primary a:hover, nav.primary a:focus { opacity: 1; }
+    .nav-cta { display: none; }
+    .menu-toggle { display: inline-flex; border: 1px solid color-mix(in hsl, var(--text), transparent 70%); padding: .55rem .7rem; border-radius: .65rem; background: transparent; color: var(--text); }
+
+    /* Mobile menu */
+    .mobile-menu { display: none; position: fixed; inset: 0; background: color-mix(in hsl, var(--bg), black 5%); padding: 5rem 1.5rem 2rem; }
+    .mobile-menu.open { display: block; }
+    .mobile-card { background: var(--surface); border: 1px solid color-mix(in hsl, var(--text), transparent 80%); border-radius: 1rem; padding: 1rem; box-shadow: 0 20px 60px -24px rgba(0,0,0,.45); }
+    .mobile-card a { display: block; padding: .9rem 1rem; border-radius: .75rem; border: 1px solid transparent; }
+    .mobile-card a:hover { background: color-mix(in hsl, var(--text), transparent 92%); border-color: color-mix(in hsl, var(--text), transparent 75%); }
+
+    /* Hero */
+    section.hero { padding: 5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .kicker { margin-bottom: .8rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted); max-width: 60ch; }
+    .hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .media { position: relative; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); border: 1px solid color-mix(in hsl, var(--text), transparent 80%); }
+    .media::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.35)); }
+    .media img { aspect-ratio: 16/10; object-fit: cover; }
+
+    /* Features */
+    section.features { padding: 4rem 0; }
+    .features-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid color-mix(in hsl, var(--text), transparent 80%); border-radius: 1.25rem; padding: 1.25rem; }
+    .card h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Split section */
+    section.split { padding: 4rem 0; display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .split .copy h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 .75rem; }
+    .split .copy p { color: var(--muted); }
+
+    /* Pricing */
+    section.pricing { padding: 4rem 0; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .price-card { background: var(--surface); border: 1px solid color-mix(in hsl, var(--brand), transparent 65%); border-radius: 1.25rem; padding: 1.5rem; position: relative; }
+    .price-card.popular { outline: 2px solid color-mix(in hsl, var(--brand), white 15%); outline-offset: 2px; }
+    .price { font-size: 2rem; font-weight: 800; letter-spacing: -.01em; margin: .25rem 0 1rem; }
+    .bullets { list-style: none; padding: 0; margin: 0 0 1rem; color: var(--muted); }
+    .bullets li { padding: .4rem 0; display: flex; gap: .6rem; align-items: baseline; }
+
+    /* CTA banner */
+    .cta { margin: 4rem 0; padding: 1.25rem; background: linear-gradient(135deg, color-mix(in hsl, var(--brand), transparent 70%), transparent 80%), var(--surface); border: 1px solid color-mix(in hsl, var(--text), transparent 80%); border-radius: 1.25rem; display: grid; gap: .75rem; }
+
+    /* Footer */
+    footer { padding: 3rem 0; color: var(--muted); font-size: .95rem; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem .75rem; }
+    .foot-links a { opacity: .9; }
+    .foot-links a:hover { opacity: 1; }
+
+    /* Media queries */
+    @media (min-width: 768px) {
+      nav.primary { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .menu-toggle { display: none; }
+      .hero-grid { grid-template-columns: 1.1fr .9fr; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      section.split { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="tag" href="#content" style="position:absolute;left:-999px;top:auto;">Skip to content</a>
+
+  <!-- Navbar -->
+  <header class="navbar" aria-label="Primary">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Acme</span>
+      </a>
+      <nav class="primary" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn ghost" href="#contact">Sign in</a>
+        <a class="btn primary" href="#contact">Get started</a>
+      </div>
+      <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container">
+        <div class="mobile-card" role="dialog" aria-modal="true" aria-label="Menu">
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker tag">New</span>
+          <h1>Build something brilliant, faster</h1>
+          <p class="lead">A minimal, accessible template with a modern look. Fully responsive, keyboard-friendly, and easy to customize. Drop it onto any host and you're live.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#pricing">Start for free</a>
+            <a class="btn ghost" href="#features">See features</a>
+          </div>
+        </div>
+        <div class="media" aria-label="Product preview">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1800&auto=format&fit=crop" alt="Abstract UI on a laptop screen" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" style="margin:0 0 1rem">Everything you need</h2>
+        <div class="features-grid">
+          <article class="card">
+            <h3>Responsive by default</h3>
+            <p>Grid-based layout scales beautifully from mobile to desktop.</p>
+          </article>
+          <article class="card">
+            <h3>Accessible & semantic</h3>
+            <p>Labels, landmarks, and focus states baked in for everyone.</p>
+          </article>
+          <article class="card">
+            <h3>Fast to deploy</h3>
+            <p>One self-contained HTML file. No build step required.</p>
+          </article>
+          <article class="card">
+            <h3>Dark mode aware</h3>
+            <p>Respects system preference and looks great in both themes.</p>
+          </article>
+          <article class="card">
+            <h3>SEO-friendly</h3>
+            <p>Meta tags, OG tags, and clean markup for better previews.</p>
+          </article>
+          <article class="card">
+            <h3>Vanilla JS</h3>
+            <p>Just a few lines for interactivity. Easy to extend.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split section -->
+    <section class="split" id="about">
+      <div class="container" style="display: contents">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1800&auto=format&fit=crop" alt="Team collaborating around a desk" />
+        </div>
+        <div class="copy">
+          <h2>Designed for clarity</h2>
+          <p>Use this as a foundation and customize the colors, copy, and imagery to match your brand. Add sections as needed—testimonials, FAQs, blog, or a simple signup form.</p>
+          <p><strong>Tip:</strong> Replace the images with your own. The current images are from Unsplash and meant as placeholders.</p>
+          <div style="margin-top:1rem; display:flex; gap:.75rem; flex-wrap:wrap">
+            <a class="btn primary" href="#contact">Talk to us</a>
+            <a class="btn ghost" href="#">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title" style="margin:0 0 1rem">Simple, transparent pricing</h2>
+        <div class="pricing-grid">
+          <article class="price-card" aria-label="Starter plan">
+            <h3 class="tag">Starter</h3>
+            <p class="price">$0<span style="font-size:.9rem;font-weight:600;color:var(--muted)">/mo</span></p>
+            <ul class="bullets">
+              <li>Up to 3 projects</li>
+              <li>Community support</li>
+              <li>Basic analytics</li>
+            </ul>
+            <a class="btn ghost" href="#contact">Choose Starter</a>
+          </article>
+          <article class="price-card popular" aria-label="Pro plan">
+            <h3 class="tag">Most popular</h3>
+            <p class="price">$19<span style="font-size:.9rem;font-weight:600;color:var(--muted)">/mo</span></p>
+            <ul class="bullets">
+              <li>Unlimited projects</li>
+              <li>Email support</li>
+              <li>Advanced analytics</li>
+            </ul>
+            <a class="btn primary" href="#contact">Choose Pro</a>
+          </article>
+          <article class="price-card" aria-label="Enterprise plan">
+            <h3 class="tag">Enterprise</h3>
+            <p class="price">Let’s talk</p>
+            <ul class="bullets">
+              <li>Custom features</li>
+              <li>Dedicated success manager</li>
+              <li>SLAs & SSO</li>
+            </ul>
+            <a class="btn ghost" href="#contact">Contact sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <div class="container cta" role="region" aria-label="Call to action">
+      <div>
+        <strong>Ready to launch?</strong>
+        <p style="margin:.25rem 0 0; color: var(--muted)">Grab this template and tailor it to your brand in minutes.</p>
+      </div>
+      <div>
+        <a class="btn primary" href="#contact">Get started</a>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title" style="padding: 2rem 0 4rem;">
+      <div class="container">
+        <h2 id="contact-title" style="margin:0 0 1rem">Contact us</h2>
+        <form id="contact-form" class="card" aria-describedby="form-help">
+          <div style="display:grid; gap: .9rem; grid-template-columns: 1fr;">
+            <label>
+              <span>Name</span>
+              <input required name="name" autocomplete="name" placeholder="Ada Lovelace" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input required type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea required name="message" rows="4" placeholder="How can we help?"></textarea>
+            </label>
+            <div id="form-help" style="color:var(--muted); font-size:.9rem">We typically reply within 1 business day.</div>
+            <button class="btn primary" type="submit">Send message</button>
+            <p id="form-status" role="status" aria-live="polite" style="margin:0; font-weight:600"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.5rem">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Acme</span>
+        </div>
+        <p>© <span id="y"></span> Acme Inc. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links" class="foot-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+      <div>
+        <p style="margin:0 0 .5rem">Newsletter</p>
+        <form id="newsletter" class="card" style="padding:.5rem; display:flex; gap:.5rem" aria-label="Subscribe to newsletter">
+          <input type="email" name="news" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+          <button class="btn primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const mobile = document.getElementById('mobile-menu');
+    toggle?.addEventListener('click', () => {
+      const open = mobile.classList.toggle('open');
+      mobile.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    mobile?.addEventListener('click', (e) => {
+      if (e.target.closest('a')) { mobile.classList.remove('open'); mobile.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+    });
+
+    // Simple contact form handler (demo-only)
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Sending…';
+      // In production, POST to your backend or form service here.
+      await new Promise(r => setTimeout(r, 800));
+      statusEl.textContent = 'Thanks! We\'ll be in touch.';
+      form.reset();
+    });
+
+    // Newsletter (demo-only)
+    document.getElementById('newsletter')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Subscribed! (demo)');
+    });
+  </script>
+</body>
+</html>
